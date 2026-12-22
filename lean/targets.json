@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-222449-846A-DividingDifferencesThresholdTwoFirstTenThousandMaxima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "3bf62e6e069aad6384d786b3a7c7b67c903ac11427aed670e0cafeeefcfd2634",
+      "source": {
+        "revision": "d6551189dcf553b0fb719349d0d944dfeabf0432",
+        "path": "README.md",
+        "sha256": "89bdebc3cbb8ac9b173b4e653a0a208e72ad1d089bae7a3121d3e03fe191e1f0",
+        "authors": [
+          "Seiichi Manyama"
+        ],
+        "locator": "OEIS A403639, revision seventeen, lines 5, 7 and 10, finite range in the parenthesis and linked table",
+        "prior_credit": "Seiichi Manyama reports this range and supplies the table in the OEIS. The construction is due to Paul Erdős. Earlier computations covered shorter intervals."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $a(n)$ be the largest size of a subset $S$ of $\\{1,\\ldots,n\\}$ such that for every $x,y\\in S$ with $y-x\\ge2$, the difference $y-x$ does not divide $y$. For every integer $1\\le n\\le10000$,\n$$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil.$$",
+          "title": "The maximum set size in the threshold two problem of Erdős through ten thousand",
+          "value": "A finite verification must exclude larger sets at every length in the table, including choices that omit odd numbers."
+        },
+        "zh": {
+          "statement": "给定正整数 $n$，在 $\\{1,\\ldots,n\\}$ 的所有子集 $S$ 中，要求任意 $x,y\\in S$ 只要满足 $y-x\\ge2$，就有 $y-x\\nmid y$。记符合条件的子集的最大元素个数为 $a(n)$。对每个满足 $1\\le n\\le10000$ 的整数 $n$，都有\n$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil$。",
+          "title": "埃尔德什整除问题在阈值为二时的前一万个极值",
+          "value": "验证完整数表需要逐个区间排除更大的集合，包括舍弃部分奇数的选法。"
+        }
+      }
+    }
+  }
 }
