@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "{1,...,n}",
+      "id": "domain",
+      "lean_fragment": "Finset.Icc 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subset S of {1,...,n}",
+      "id": "sets",
+      "lean_fragment": "(Finset.Icc 1 n).powerset.filter avoidsDividingGaps",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x, y are in S",
+      "id": "pairs",
+      "lean_fragment": "∀ x ∈ S, ∀ y ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y - x >= 2",
+      "id": "threshold",
+      "lean_fragment": "2 ≤ y - x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y - x does not divide y",
+      "id": "divisor",
+      "lean_fragment": "¬ (y - x ∣ y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximum size",
+      "id": "max",
+      "lean_fragment": ".sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "{1,...,n}",
+      "id": "input",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ceiling(n/2)",
+      "id": "half",
+      "lean_fragment": "(n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ceiling(A000523(n)/2)",
+      "id": "log",
+      "lean_fragment": "(Nat.log 2 n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = ceiling(n/2) + ceiling(A000523(n)/2)",
+      "id": "value",
+      "lean_fragment": "gapMaximumTwo n = (n + 1) / 2 + (Nat.log 2 n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "holds for n <= 10000",
+      "id": "endpoint",
+      "lean_fragment": "n ≤ 10000",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d6551189dcf553b0fb719349d0d944dfeabf0432",
+  "reading": {
+    "en": {
+      "contribution": "A finite verification must exclude larger sets at every length in the table, including choices that omit odd numbers.",
+      "credit": "Seiichi Manyama reports this range and supplies the table in the OEIS. The construction is due to Paul Erdős. Earlier computations covered shorter intervals.",
+      "motivation": "A list of proposed maxima can agree with a formula even if a better set has been overlooked.",
+      "statement": "For a positive integer $n$, let $a(n)$ be the largest size of a subset $S$ of $\\{1,\\ldots,n\\}$ such that for every $x,y\\in S$ with $y-x\\ge2$, the difference $y-x$ does not divide $y$. For every integer $1\\le n\\le10000$,\n$$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil.$$",
+      "title": "The maximum set size in the threshold two problem of Erdős through ten thousand"
+    },
+    "zh": {
+      "contribution": "验证完整数表需要逐个区间排除更大的集合，包括舍弃部分奇数的选法。",
+      "credit": "Seiichi Manyama 在数列条目中报告了这一范围并提供附表。构造来自保罗·埃尔德什。此前的计算只覆盖较短的区间。",
+      "motivation": "数表和公式相符，仍有可能漏掉更大的集合。",
+      "statement": "给定正整数 $n$，在 $\\{1,\\ldots,n\\}$ 的所有子集 $S$ 中，要求任意 $x,y\\in S$ 只要满足 $y-x\\ge2$，就有 $y-x\\nmid y$。记符合条件的子集的最大元素个数为 $a(n)$。对每个满足 $1\\le n\\le10000$ 的整数 $n$，都有\n$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil$。",
+      "title": "埃尔德什整除问题在阈值为二时的前一万个极值"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-222449-846A-DividingDifferencesThresholdTwoFirstTenThousandMaxima",
+  "review_scope": {
+    "boundary_cases": "Both one and ten thousand are included. This finite assertion does not extend past the table.",
+    "correspondence": {
+      "conclusion": "The formula is exact on the full finite interval reported by Manyama.",
+      "correspondence": "The interval and its powerset range over all choices. Natural subtraction gives zero when the second entry is smaller and the threshold cannot then hold. The empty set is admissible. The finite supremum is the largest surviving size. Nat.log returns the floor of the base two logarithm. Natural division of each incremented integer by two implements the two ceilings. Both one and ten thousand are included. This finite assertion does not extend past the table.",
+      "definitions": "Consecutive elements are allowed. There is no requirement to keep all odd numbers. The logarithm has base $2$. Take its floor before dividing by $2$ and rounding up.",
+      "hypotheses": "No additional hypotheses.",
+      "reviewer": "site-review-e47awbaB1igTUFaLjPT9Ij2lZXj3L7UkcogywcyzPB4",
+      "scope": "Both one and ten thousand are included. This finite assertion does not extend past the table.",
+      "source_statement": "For a positive integer $n$, let $a(n)$ be the largest size of a subset $S$ of $\\{1,\\ldots,n\\}$ such that for every $x,y\\in S$ with $y-x\\ge2$, the difference $y-x$ does not divide $y$. For every integer $1\\le n\\le10000$,\n$$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil.$$"
+    },
+    "dependencies": "Only the definitions of a finite interval, powerset, filter, supremum of cardinalities and integer logarithm are used.",
+    "domains": "Consecutive elements are allowed. There is no requirement to keep all odd numbers. The logarithm has base $2$. Take its floor before dividing by $2$ and rounding up.",
+    "nonvacuity": "The singleton containing one is admissible and has size one, giving the stated value at the first input.",
+    "preparer": "site-publication-d6551189dcf553b0fb719349d0d944dfeabf0432",
+    "reviewer": "site-review-e47awbaB1igTUFaLjPT9Ij2lZXj3L7UkcogywcyzPB4",
+    "source_sha256": "89bdebc3cbb8ac9b173b4e653a0a208e72ad1d089bae7a3121d3e03fe191e1f0",
+    "target_digest": "3bf62e6e069aad6384d786b3a7c7b67c903ac11427aed670e0cafeeefcfd2634"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seiichi Manyama"
+    ],
+    "locator": "OEIS A403639, revision seventeen, lines 5, 7 and 10, finite range in the parenthesis and linked table",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama reports this range and supplies the table in the OEIS. The construction is due to Paul Erdős. Earlier computations covered shorter intervals.",
+    "revision": "d6551189dcf553b0fb719349d0d944dfeabf0432",
+    "sha256": "89bdebc3cbb8ac9b173b4e653a0a208e72ad1d089bae7a3121d3e03fe191e1f0"
+  },
+  "source_digest": "89bdebc3cbb8ac9b173b4e653a0a208e72ad1d089bae7a3121d3e03fe191e1f0",
+  "sources": {
+    "README.md": {
+      "sha256": "89bdebc3cbb8ac9b173b4e653a0a208e72ad1d089bae7a3121d3e03fe191e1f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Data.Nat.Log\n\ndef avoidsDividingGaps (S : Finset ℕ) : Prop :=\n  ∀ x ∈ S, ∀ y ∈ S, 2 ≤ y - x → ¬ (y - x ∣ y)\n\nopen scoped Classical in\nnoncomputable def gapMaximumTwo (n : ℕ) : ℕ :=\n  ((Finset.Icc 1 n).powerset.filter avoidsDividingGaps).sup Finset.card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → n ≤ 10000 → gapMaximumTwo n = (n + 1) / 2 + (Nat.log 2 n + 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "3bf62e6e069aad6384d786b3a7c7b67c903ac11427aed670e0cafeeefcfd2634"
+  },
+  "target_id": "proposition"
+}
